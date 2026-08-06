@@ -1,0 +1,49 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - filter:
+      count: 8
+      match:
+        event_type: iec61850_goose
+        has-key:
+          - iec61850_goose.header
+          - iec61850_goose.pdu
+          - iec61850_goose.pdu.all_data
+
+  - filter:
+      count: 8
+      match:
+        event_type: iec61850_goose
+        iec61850_goose.header.appid: 1
+        iec61850_goose.pdu.gocb_ref: "GEDeviceF650/LLN0$GO$gcb01"
+        iec61850_goose.pdu.dataset: "GEDeviceF650/LLN0$GOOSE1"
+        iec61850_goose.pdu.goid: "F650_GOOSE1"
+        iec61850_goose.pdu.conf_rev: 1
+        iec61850_goose.pdu.num_dataset_entries: 8
+
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_goose
+        pcap_cnt: 1
+        iec61850_goose.pdu.st_num: 1
+        iec61850_goose.pdu.sq_num: 10
+        iec61850_goose.pdu.simulation: false
+        iec61850_goose.pdu.nds_com: false
+        iec61850_goose.pdu.t.utc: "2000-01-02T02:46:11.258Z"
+
+  - filter:
+      count: 4
+      match:
+        event_type: iec61850_goose
+        iec61850_goose.header.length: 145
+        iec61850_goose.pdu.time_allowed_to_live: 40000
+
+  - shell:
+      args: awk '$1 == "decoder.goose" { print $NF }' stats.log
+      expect: 8

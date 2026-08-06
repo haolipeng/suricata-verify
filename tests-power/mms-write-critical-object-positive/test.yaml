@@ -1,0 +1,28 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        app_proto: iec61850-mms
+        alert.signature_id: 9000001
+
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: request
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.invoke_id: 1
+        iec61850_mms.service: write
+        iec61850_mms.write_items[0].variable.scope: domain_specific
+        iec61850_mms.write_items[0].variable.domain: LD1
+        iec61850_mms.write_items[0].variable.item: CSWI1$Oper
+        iec61850_mms.write_items[0].data.type: boolean
+        iec61850_mms.write_items[0].data.value: true
