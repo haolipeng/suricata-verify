@@ -1,0 +1,30 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 9000007
+
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 9000008
+
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: request
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.invoke_id: 202
+        iec61850_mms.service: obtain_file
+        iec61850_mms.file_name: ARCHIVE/status.txt
+        iec61850_mms.file_destination_name: IED1LD0/report.bin

@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "service": "get_name_list",
+  "scenario": "first-error",
+  "messages": [
+    {
+      "invoke_id": 100,
+      "case": "first_error",
+      "fields": {
+        "identifiers": [
+          "LLN0$ST$Name000"
+        ],
+        "more_follows": true,
+        "identifier_count": 1,
+        "name_list_truncated": false,
+        "name_list_parse_error": "invalid_identifier_tlv"
+      }
+    }
+  ]
+}

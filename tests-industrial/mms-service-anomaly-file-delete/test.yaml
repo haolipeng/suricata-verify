@@ -1,0 +1,35 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+  - --set vars.address-groups.MMS_GROUP_A_IEDS=10.10.20.11
+  - --set vars.address-groups.MMS_GROUP_B_IEDS=10.10.20.21
+  - --set vars.address-groups.MMS_GROUP_A_WRITE_SOURCES=10.10.10.11
+  - --set vars.address-groups.MMS_GROUP_B_WRITE_SOURCES=10.10.10.21
+  - --set vars.address-groups.MMS_GROUP_A_FILE_SOURCES=10.10.10.11
+  - --set vars.address-groups.MMS_GROUP_B_FILE_SOURCES=10.10.10.99
+  - --set vars.address-groups.MMS_GROUP_A_ENUM_SOURCES=10.10.10.11
+  - --set vars.address-groups.MMS_GROUP_B_ENUM_SOURCES=10.10.10.99
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 9000016
+        src_ip: 10.10.10.99
+        dest_ip: 10.10.20.11
+        dest_port: 102
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: request
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.service: file_delete

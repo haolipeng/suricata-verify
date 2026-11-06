@@ -1,0 +1,66 @@
+{
+  "format_version": 1,
+  "service": "get_name_list",
+  "scenario": "response-errors",
+  "messages": [
+    {
+      "invoke_id": 100,
+      "case": "missing_list",
+      "fields": {
+        "identifiers": [],
+        "more_follows": false,
+        "identifier_count": 0,
+        "name_list_truncated": false,
+        "name_list_parse_error": "missing_identifier_list"
+      }
+    },
+    {
+      "invoke_id": 101,
+      "case": "empty_response",
+      "fields": {
+        "identifiers": [],
+        "more_follows": true,
+        "identifier_count": 0,
+        "name_list_truncated": false,
+        "name_list_parse_error": "missing_identifier_list"
+      }
+    },
+    {
+      "invoke_id": 102,
+      "case": "bad_outer_after_prefix",
+      "fields": {
+        "identifiers": [
+          "LLN0$ST$Name000"
+        ],
+        "more_follows": true,
+        "identifier_count": 1,
+        "name_list_truncated": false,
+        "name_list_parse_error": "invalid_response_tlv"
+      }
+    },
+    {
+      "invoke_id": 103,
+      "case": "bad_outer_before_list",
+      "fields": {
+        "identifiers": [],
+        "more_follows": true,
+        "identifier_count": 0,
+        "name_list_truncated": false,
+        "name_list_parse_error": "invalid_response_tlv"
+      }
+    },
+    {
+      "invoke_id": 104,
+      "case": "bad_boolean",
+      "fields": {
+        "identifiers": [
+          "LLN0$ST$Name000"
+        ],
+        "more_follows": true,
+        "identifier_count": 1,
+        "name_list_truncated": false,
+        "name_list_parse_error": "invalid_more_follows"
+      }
+    }
+  ]
+}

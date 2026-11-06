@@ -1,0 +1,121 @@
+{
+  "format_version": 1,
+  "service": "write",
+  "scenario": "depth-propagation",
+  "messages": [
+    {
+      "invoke_id": 100,
+      "parameters": {
+        "sent_container_depth": 20,
+        "retained_container_depth": 14
+      },
+      "direction": "request",
+      "node_counts": [
+        15
+      ],
+      "trees": [
+        {
+          "type": "structure",
+          "truncated": true,
+          "children": [
+            {
+              "type": "array",
+              "truncated": true,
+              "children": [
+                {
+                  "type": "array",
+                  "truncated": true,
+                  "children": [
+                    {
+                      "type": "array",
+                      "truncated": true,
+                      "children": [
+                        {
+                          "type": "array",
+                          "truncated": true,
+                          "children": [
+                            {
+                              "type": "array",
+                              "truncated": true,
+                              "children": [
+                                {
+                                  "type": "array",
+                                  "truncated": true,
+                                  "children": [
+                                    {
+                                      "type": "array",
+                                      "truncated": true,
+                                      "children": [
+                                        {
+                                          "type": "array",
+                                          "truncated": true,
+                                          "children": [
+                                            {
+                                              "type": "array",
+                                              "truncated": true,
+                                              "children": [
+                                                {
+                                                  "type": "array",
+                                                  "truncated": true,
+                                                  "children": [
+                                                    {
+                                                      "type": "array",
+                                                      "truncated": true,
+                                                      "children": [
+                                                        {
+                                                          "type": "array",
+                                                          "truncated": true,
+                                                          "children": [
+                                                            {
+                                                              "type": "array",
+                                                              "truncated": true,
+                                                              "children": [],
+                                                              "index": 0
+                                                            }
+                                                          ],
+                                                          "index": 0
+                                                        }
+                                                      ],
+                                                      "index": 0
+                                                    }
+                                                  ],
+                                                  "index": 0
+                                                }
+                                              ],
+                                              "index": 0
+                                            }
+                                          ],
+                                          "index": 0
+                                        }
+                                      ],
+                                      "index": 0
+                                    }
+                                  ],
+                                  "index": 0
+                                }
+                              ],
+                              "index": 0
+                            }
+                          ],
+                          "index": 0
+                        }
+                      ],
+                      "index": 0
+                    }
+                  ],
+                  "index": 0
+                }
+              ],
+              "index": 0
+            },
+            {
+              "type": "unsigned",
+              "value": 42,
+              "index": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

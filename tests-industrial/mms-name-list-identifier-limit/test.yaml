@@ -1,0 +1,129 @@
+requires:
+  min-version: 8
+args:
+- -k none
+- --set outputs.1.eve-log.filename=eve.json
+checks:
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: request
+      iec61850_mms.pdu_type: confirmed_request
+      iec61850_mms.invoke_id: 100
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: response
+      iec61850_mms.pdu_type: confirmed_response
+      iec61850_mms.invoke_id: 100
+      iec61850_mms.identifier_count: 128
+      iec61850_mms.name_list_truncated: true
+      iec61850_mms.more_follows: true
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: request
+      iec61850_mms.pdu_type: confirmed_request
+      iec61850_mms.invoke_id: 101
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: response
+      iec61850_mms.pdu_type: confirmed_response
+      iec61850_mms.invoke_id: 101
+      iec61850_mms.identifier_count: 128
+      iec61850_mms.name_list_truncated: true
+      iec61850_mms.more_follows: true
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: request
+      iec61850_mms.pdu_type: confirmed_request
+      iec61850_mms.invoke_id: 102
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: response
+      iec61850_mms.pdu_type: confirmed_response
+      iec61850_mms.invoke_id: 102
+      iec61850_mms.identifier_count: 128
+      iec61850_mms.name_list_truncated: true
+      iec61850_mms.more_follows: false
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: request
+      iec61850_mms.pdu_type: confirmed_request
+      iec61850_mms.invoke_id: 103
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: response
+      iec61850_mms.pdu_type: confirmed_response
+      iec61850_mms.invoke_id: 103
+      iec61850_mms.identifier_count: 128
+      iec61850_mms.name_list_truncated: true
+      iec61850_mms.more_follows: true
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: request
+      iec61850_mms.pdu_type: confirmed_request
+      iec61850_mms.invoke_id: 104
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: response
+      iec61850_mms.pdu_type: confirmed_response
+      iec61850_mms.invoke_id: 104
+      iec61850_mms.identifier_count: 128
+      iec61850_mms.name_list_truncated: true
+      iec61850_mms.more_follows: true
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: request
+      iec61850_mms.pdu_type: confirmed_request
+      iec61850_mms.invoke_id: 105
+- filter:
+    count: 1
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.direction: response
+      iec61850_mms.pdu_type: confirmed_response
+      iec61850_mms.invoke_id: 105
+      iec61850_mms.identifier_count: 128
+      iec61850_mms.name_list_truncated: true
+      iec61850_mms.more_follows: false
+- filter:
+    count: 6
+    match:
+      event_type: iec61850_mms
+      iec61850_mms.service: get_name_list
+      iec61850_mms.pdu_type: confirmed_response
+- shell:
+    args: python3 "$TEST_DIR/../../util/check_mms_name_list.py" --eve eve.json --expected
+      "$TEST_DIR/expected.json"

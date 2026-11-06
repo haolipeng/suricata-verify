@@ -1,1 +1,0 @@
-alert tcp any any -> any 102 (msg:"POWER MMS critical logical domain write"; flow:established,to_server; app-layer-protocol:iec61850-mms; iec61850_mms.service; content:"write"; iec61850_mms.write_domain; content:"LD1"; classtype:policy-violation; sid:9000002; rev:1;)

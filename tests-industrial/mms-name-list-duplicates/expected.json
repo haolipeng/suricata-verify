@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "service": "get_name_list",
+  "scenario": "duplicates",
+  "messages": [
+    {
+      "invoke_id": 100,
+      "case": "duplicates",
+      "fields": {
+        "identifiers": [
+          "Same",
+          "Same",
+          "Same"
+        ],
+        "more_follows": true,
+        "identifier_count": 3,
+        "name_list_truncated": false
+      }
+    }
+  ]
+}

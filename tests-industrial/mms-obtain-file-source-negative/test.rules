@@ -1,0 +1,2 @@
+alert tcp any any -> any 102 (msg:"POWER MMS sensitive ObtainFile source path"; flow:established,to_server; app-layer-protocol:iec61850-mms; iec61850_mms.service; content:"obtain_file"; iec61850_mms.file_name; content:"UPLOAD/report.bin"; classtype:policy-violation; sid:9000007; rev:1;)
+alert tcp any any -> any 102 (msg:"POWER MMS ObtainFile target path guard"; flow:established,to_server; app-layer-protocol:iec61850-mms; iec61850_mms.service; content:"obtain_file"; iec61850_mms.file_name; content:"IED1LD0/report.bin"; classtype:policy-violation; sid:9000008; rev:1;)

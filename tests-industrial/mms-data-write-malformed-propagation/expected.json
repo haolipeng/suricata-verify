@@ -1,0 +1,49 @@
+{
+  "format_version": 1,
+  "service": "write",
+  "scenario": "malformed-propagation",
+  "messages": [
+    {
+      "invoke_id": 100,
+      "parameters": {
+        "damaged_ber_hex": "850201"
+      },
+      "direction": "request",
+      "node_counts": [
+        5
+      ],
+      "trees": [
+        {
+          "type": "structure",
+          "truncated": true,
+          "children": [
+            {
+              "type": "structure",
+              "truncated": true,
+              "children": [
+                {
+                  "type": "array",
+                  "truncated": true,
+                  "children": [
+                    {
+                      "type": "unsigned",
+                      "value": 7,
+                      "index": 0
+                    }
+                  ],
+                  "index": 0
+                }
+              ],
+              "index": 0
+            },
+            {
+              "type": "unsigned",
+              "value": 42,
+              "index": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
