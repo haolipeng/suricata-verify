@@ -1,0 +1,14 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+  - --set app-layer.protocols.redis.detection-ports.dp=6379,16379
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: flow
+        app_proto: redis

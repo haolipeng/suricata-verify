@@ -1,0 +1,21 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+  - --set app-layer.protocols.pgsql.enabled=yes
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: pgsql
+        pgsql.software.name: PostgreSQL
+        pgsql.software.version: "16.4"
+  - filter:
+      count: 1
+      match:
+        event_type: flow
+        app_proto: pgsql
+        dest_port: 5432

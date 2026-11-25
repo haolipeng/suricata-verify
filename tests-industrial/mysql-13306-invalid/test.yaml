@@ -1,0 +1,13 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+  - --set app-layer.protocols.mysql.detection-ports.dp=3306,13306
+
+checks:
+  - filter:
+      count: 0
+      match:
+        event_type: mysql
