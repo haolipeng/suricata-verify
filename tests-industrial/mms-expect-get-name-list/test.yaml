@@ -1,0 +1,38 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: anomaly
+        anomaly.event: malformed_data
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: get_name_list
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.object_class: named_variable
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.pdu_type: initiate_request
+  - filter:
+      count: 0
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.pdu_type: initiate_response
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.pdu_type: conclude_request
