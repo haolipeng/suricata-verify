@@ -2,7 +2,7 @@
 
 配置下发到 IED1LD0/config.cid 时告警 SID 9000013。
 
-规则复制自 `/home/work/suricata-8.0.4-study/rules/mms-config-file-transfer.rules.example`。客户端是 10.10.10.1，IED 是 10.10.10.2。
+规则复制自 `/home/work/suricata-8.0.4-study/examples/rules/mms-config-file-transfer.rules.example`。客户端是 10.10.10.1，IED 是 10.10.10.2。
 
 # PCAP
 

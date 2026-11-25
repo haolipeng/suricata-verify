@@ -4,7 +4,7 @@ SSH 出现在非 60012 端口，只告警 SID 900601202。 允许来源是 198.5
 
 # PCAP
 
-`input.pcap` 由 `tests/ssh_policy/generate_ssh_policy_pcaps.py` 生成，来源文件是 `ssh_wrong_port.pcap`。
+`input.pcap` 是固定样本，原文件名是 `ssh_wrong_port.pcap`。
 
 # Run
 

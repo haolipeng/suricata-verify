@@ -4,7 +4,7 @@
 
 # PCAP
 
-`input.pcap` 由 `tests/dns_policy/generate_dns_policy_pcaps.py` 生成，来源文件是 `dns_unauthorized_udp.pcap`。
+`input.pcap` 是固定样本，原文件名是 `dns_unauthorized_udp.pcap`。
 
 # Run
 

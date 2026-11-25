@@ -2,7 +2,7 @@
 
 未授权客户端打开 COMTRADE/CID/sample.cfg 时告警 SID 9000014。
 
-规则复制自 `/home/work/suricata-8.0.4-study/rules/mms-config-file-transfer.rules.example`。客户端是 10.10.10.1，IED 是 10.10.10.2。
+规则复制自 `/home/work/suricata-8.0.4-study/examples/rules/mms-config-file-transfer.rules.example`。客户端是 10.10.10.1，IED 是 10.10.10.2。
 
 # PCAP
 

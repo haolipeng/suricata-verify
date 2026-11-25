@@ -4,7 +4,7 @@
 
 # PCAP
 
-`input.pcap` 由 `tests/ssh_policy/generate_ssh_policy_pcaps.py` 生成，来源文件是 `ssh_denied_60012.pcap`。
+`input.pcap` 是固定样本，原文件名是 `ssh_denied_60012.pcap`。
 
 # Run
 

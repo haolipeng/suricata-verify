@@ -2,7 +2,7 @@
 
 同一份 sample.cfg 抓包在客户端已授权时不告警。差别只在 MMS_AUTHORIZED_FILE_CLIENTS。
 
-规则复制自 `/home/work/suricata-8.0.4-study/rules/mms-config-file-transfer.rules.example`。客户端是 10.10.10.1，IED 是 10.10.10.2。
+规则复制自 `/home/work/suricata-8.0.4-study/examples/rules/mms-config-file-transfer.rules.example`。客户端是 10.10.10.1，IED 是 10.10.10.2。
 
 # PCAP
 

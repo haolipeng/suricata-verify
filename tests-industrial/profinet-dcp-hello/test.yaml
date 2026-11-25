@@ -1,0 +1,53 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - filter:
+      count: 2
+      match:
+        event_type: profinet_dcp
+  - filter:
+      count: 1
+      match:
+        event_type: profinet_dcp
+        pcap_cnt: 1
+        profinet_dcp.malformed: false
+        profinet_dcp.frame_id: 65276
+        profinet_dcp.frame_id_name: dcp_hello
+        profinet_dcp.service_id: 6
+        profinet_dcp.service: hello
+        profinet_dcp.service_type: 0
+        profinet_dcp.message_type: request
+        profinet_dcp.xid: 16909060
+        profinet_dcp.data_length: 18
+        profinet_dcp.block_count: 1
+        profinet_dcp.station_name: hello-device
+        profinet_dcp.blocks.__len: 1
+        profinet_dcp.blocks[0].option: 2
+        profinet_dcp.blocks[0].option_name: device
+        profinet_dcp.blocks[0].suboption: 2
+        profinet_dcp.blocks[0].suboption_name: name_of_station
+        profinet_dcp.blocks[0].length: 14
+        profinet_dcp.blocks[0].raw_len: 14
+        profinet_dcp.blocks[0].block_info: 0
+        profinet_dcp.blocks[0].station_name: hello-device
+  - filter:
+      count: 1
+      match:
+        event_type: profinet_dcp
+        pcap_cnt: 2
+        profinet_dcp.malformed: false
+        profinet_dcp.frame_id: 65276
+        profinet_dcp.frame_id_name: dcp_hello
+        profinet_dcp.service_id: 6
+        profinet_dcp.service: hello
+        profinet_dcp.service_type: 1
+        profinet_dcp.message_type: response_success
+        profinet_dcp.xid: 16909060
+        profinet_dcp.data_length: 0
+        profinet_dcp.block_count: 0
+        profinet_dcp.blocks.__len: 0
