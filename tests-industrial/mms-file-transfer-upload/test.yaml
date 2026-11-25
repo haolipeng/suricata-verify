@@ -1,0 +1,42 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - filter:
+      count: 4
+      match:
+        event_type: iec61850_mms
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.pdu_type: initiate_request
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.pdu_type: initiate_response
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: request
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.invoke_id: 201
+        iec61850_mms.service: obtain_file
+        iec61850_mms.file_name: UPLOAD/report.bin
+        iec61850_mms.file_source_name: UPLOAD/report.bin
+        iec61850_mms.file_destination_name: IED1LD0/report.bin
+        not-has-key: iec61850_mms.file_source_server_present
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: response
+        iec61850_mms.pdu_type: confirmed_response
+        iec61850_mms.invoke_id: 201
+        iec61850_mms.service: obtain_file
