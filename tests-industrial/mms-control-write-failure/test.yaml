@@ -1,0 +1,27 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: request
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.service: write
+        iec61850_mms.invoke_id: 1
+        iec61850_mms.write_items[0].variable.item: XCBR1$CO$Pos$Oper
+        iec61850_mms.write_items[0].control.action: operate
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: response
+        iec61850_mms.pdu_type: confirmed_response
+        iec61850_mms.service: write
+        iec61850_mms.invoke_id: 1
+        iec61850_mms.write_results[0].success: false

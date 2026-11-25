@@ -1,0 +1,29 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+  - --set vars.address-groups.MMS_ENGINEERING_STATIONS=10.10.10.1
+  - --set vars.address-groups.MMS_IED_SERVERS=10.10.10.2
+  - --set vars.address-groups.MMS_AUTHORIZED_FILE_CLIENTS=10.10.10.21
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: request
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.service: file_open
+        iec61850_mms.file_name: COMTRADE/CID/notes.txt
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 9000013
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 9000014
