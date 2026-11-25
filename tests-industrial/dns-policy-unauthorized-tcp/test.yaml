@@ -1,0 +1,18 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+  - --set vars.address-groups.HOME_NET=10.0.0.0/8
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 900530001
+  - filter:
+      count: 1
+      match:
+        event_type: alert

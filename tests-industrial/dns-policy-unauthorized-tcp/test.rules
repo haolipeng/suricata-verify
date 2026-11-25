@@ -1,0 +1,4 @@
+# Power-environment DNS server access policy.
+# Update the destination address list when the approved DNS servers change.
+
+alert dns $HOME_NET any -> ![192.168.1.53,192.168.1.54] 53 (msg:"POWER DNS query to unauthorized server"; flow:to_server; classtype:policy-violation; sid:900530001; rev:1;)

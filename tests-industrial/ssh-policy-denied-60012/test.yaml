@@ -1,0 +1,19 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+  - --set reputation-categories-file=${TEST_DIR}/categories.txt
+  - --set default-reputation-path=${TEST_DIR}
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 900601201
+  - filter:
+      count: 1
+      match:
+        event_type: alert
