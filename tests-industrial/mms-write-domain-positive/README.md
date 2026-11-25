@@ -21,6 +21,6 @@ is a single-variable Write to `LD1/CSWI1$Oper`.
 From the Suricata source tree:
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-write-domain-positive --exact --debug-failed
 ```

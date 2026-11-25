@@ -15,6 +15,6 @@ The first item is `operate`; the second is a non-control `stVal`. Only SID `9000
 From the Suricata source tree:
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-control-action-mixed --exact --debug-failed
 ```

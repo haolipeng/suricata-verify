@@ -9,6 +9,6 @@ cancel 动作为 cancel，编号 5，没有检查位。 不加载规则，不检
 # Run
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-control-write-cancel --exact --debug-failed
 ```

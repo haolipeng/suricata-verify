@@ -15,6 +15,6 @@ A non-control `stVal` Write must keep SIDs `9000009`–`9000011` silent.
 From the Suricata source tree:
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-control-action-non-control --exact --debug-failed
 ```

@@ -9,6 +9,6 @@
 # Run
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   s7comm-eve-direction --exact --debug-failed
 ```

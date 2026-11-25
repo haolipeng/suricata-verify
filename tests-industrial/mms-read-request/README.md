@@ -9,6 +9,6 @@ Read 请求的 invoke_id 是 1，变量范围是 vmd_specific，变量名是 $MS
 # Run
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-read-request --exact --debug-failed
 ```

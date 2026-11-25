@@ -15,6 +15,6 @@ SID `9000007` must alert on source `UPLOAD/report.bin`. The destination-path gua
 From the Suricata source tree:
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-obtain-file-source-positive --exact --debug-failed
 ```

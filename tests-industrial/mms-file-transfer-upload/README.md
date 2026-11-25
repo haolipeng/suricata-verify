@@ -9,6 +9,6 @@ ObtainFile 上传有 4 条 MMS 事件。请求源路径是 UPLOAD/report.bin，�
 # Run
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-file-transfer-upload --exact --debug-failed
 ```

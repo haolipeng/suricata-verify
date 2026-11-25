@@ -17,7 +17,7 @@ expected.json 明确记录每个节点的类型、index、值、children 和截�
 
 ```bash
 python3 tools/generate_mms_data_budget_pcaps.py --out-dir ../suricata-verify/tests-industrial
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial mms-data-write-budget-array --exact --debug-failed
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial mms-data-write-budget-array --exact --debug-failed
 ```
 
-生成器仅写 input.pcap 和 expected.json。test.yaml 检查消息元数据，util/check_mms_data_budget.py 递归检查全部树，按服务、方向和 invoke ID 唯一定位。--no-validation 仅跳过尚不支持 MMS 扩展对象的通用 schema。
+生成器仅写 input.pcap 和 expected.json。test.yaml 检查消息元数据，util/check_mms_data_budget.py 递归检查全部树，按服务、方向和 invoke ID 唯一定位。仅跳过尚不支持 MMS 扩展对象的通用 schema。

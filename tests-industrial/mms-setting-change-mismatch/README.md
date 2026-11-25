@@ -15,6 +15,6 @@ The request has `write_item_count_mismatch=true`. SID `9000012` must stay silent
 From the Suricata source tree:
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-setting-change-mismatch --exact --debug-failed
 ```

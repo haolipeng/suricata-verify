@@ -9,6 +9,6 @@
 # Run
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   pgsql-15432-sslrequest --exact --debug-failed
 ```

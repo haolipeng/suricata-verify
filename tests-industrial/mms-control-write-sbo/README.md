@@ -9,6 +9,6 @@ SBO：select_with_value 与随后的 operate。核对动作、控制值、来源
 # Run
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-control-write-sbo --exact --debug-failed
 ```

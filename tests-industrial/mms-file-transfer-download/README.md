@@ -9,6 +9,6 @@ FileOpen、FileRead、FileClose 下载有 10 条 MMS 事件，字段与冻结的
 # Run
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-file-transfer-download --exact --debug-failed
 ```

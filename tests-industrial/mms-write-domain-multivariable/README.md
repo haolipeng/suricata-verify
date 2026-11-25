@@ -28,6 +28,6 @@ from:
 From the Suricata source tree:
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-write-domain-multivariable --exact --debug-failed
 ```

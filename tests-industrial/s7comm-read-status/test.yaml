@@ -21,10 +21,10 @@ checks:
       match:
         event_type: s7comm
         pcap_cnt: 11
-        src_ip: "192.168.1.40"
-        src_port: 102
-        dest_ip: "192.168.1.10"
-        dest_port: 4305
+        src_ip: "192.168.1.10"
+        src_port: 4305
+        dest_ip: "192.168.1.40"
+        dest_port: 102
         s7comm.rosctr: job
         s7comm.pdu_reference: 512
         s7comm.function: setup_communication
@@ -37,10 +37,10 @@ checks:
       match:
         event_type: s7comm
         pcap_cnt: 12
-        src_ip: "192.168.1.10"
-        src_port: 4305
-        dest_ip: "192.168.1.40"
-        dest_port: 102
+        src_ip: "192.168.1.40"
+        src_port: 102
+        dest_ip: "192.168.1.10"
+        dest_port: 4305
         s7comm.rosctr: ack_data
         s7comm.pdu_reference: 512
         s7comm.function: setup_communication
@@ -54,5 +54,3 @@ checks:
         event_type: s7comm
         s7comm.rosctr: userdata
 
-  - shell:
-      args: python3 /home/work/suricata-8.0.4-study/tests/s7comm/check_reading_plc_status.py --pcap "$TEST_DIR/input.pcap" --eve eve.json

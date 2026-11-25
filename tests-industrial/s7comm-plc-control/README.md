@@ -9,6 +9,6 @@ PLC 控制请求 pi_service 为 _INSE，响应没有 pi_service。 不加载规�
 # Run
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   s7comm-plc-control --exact --debug-failed
 ```

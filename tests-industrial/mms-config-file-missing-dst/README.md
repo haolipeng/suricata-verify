@@ -11,6 +11,6 @@ obtain_file 没有目标文件名时不告警。
 # Run
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-config-file-missing-dst --exact --debug-failed
 ```

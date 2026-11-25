@@ -56,6 +56,3 @@ checks:
         profinet_dcp.subnet_mask: "255.255.255.0"
         profinet_dcp.gateway: "192.168.187.2"
         profinet_dcp.block_count: 7
-
-  - shell:
-      args: python3 /home/work/suricata-8.0.4-study/tests/profinet_dcp/check_profinet_pure_dcp.py --pcap "$TEST_DIR/input.pcap" --eve eve.json

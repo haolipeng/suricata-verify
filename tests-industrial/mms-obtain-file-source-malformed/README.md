@@ -15,6 +15,6 @@ Invoke 203 is an ObtainFile request with no source or destination path. SIDs `90
 From the Suricata source tree:
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-obtain-file-source-malformed --exact --debug-failed
 ```

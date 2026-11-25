@@ -22,6 +22,6 @@ contains no `LD1` item, so SID `9000003` must stay silent. `startswith` /
 From the Suricata source tree:
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-write-domain-negative --exact --debug-failed
 ```

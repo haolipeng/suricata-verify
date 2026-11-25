@@ -7,11 +7,11 @@
       "invoke_id": 100,
       "parameters": {
         "sent_container_depth": 20,
-        "retained_container_depth": 15
+        "retained_container_depth": 14
       },
       "direction": "response",
       "node_counts": [
-        16
+        15
       ],
       "trees": [
         {
@@ -69,14 +69,7 @@
                                                             {
                                                               "type": "array",
                                                               "truncated": true,
-                                                              "children": [
-                                                                {
-                                                                  "type": "array",
-                                                                  "truncated": true,
-                                                                  "children": [],
-                                                                  "index": 0
-                                                                }
-                                                              ],
+                                                              "children": [],
                                                               "index": 0
                                                             }
                                                           ],

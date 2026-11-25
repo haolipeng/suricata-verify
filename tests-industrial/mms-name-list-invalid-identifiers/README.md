@@ -27,10 +27,10 @@ YAML 检查请求/响应唯一性与基本字段；共享 checker 逐项检查�
 
 ```bash
 python3 tools/generate_mms_name_list_pcaps.py --out-dir ../suricata-verify/tests-industrial
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial mms-name-list-invalid-identifiers --exact --debug-failed
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial mms-name-list-invalid-identifiers --exact --debug-failed
 ```
 
 生成器只写 input.pcap 和 expected.json，保留 YAML 和说明。
 正式运行只用框架、固定输入和标准库 checker，不调用 Scapy、tshark 或诊断回放执行器。
-沿用现有 MMS 的 --no-validation：当前通用 schema 未声明扩展对象，所有用例断言仍执行。
+沿用现有 MMS 的：当前通用 schema 未声明扩展对象，所有用例断言仍执行。
 框架 shell 检查不支持 Windows；本用例在 Linux 验证。深度超限由 Rust 单测覆盖，不计入本 pcap 场景。

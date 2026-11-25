@@ -15,6 +15,6 @@ A two-item Write is not a single scalar setting write. SID `9000012` must stay s
 From the Suricata source tree:
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-setting-change-negative --exact --debug-failed
 ```

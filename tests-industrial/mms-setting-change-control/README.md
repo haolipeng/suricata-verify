@@ -15,6 +15,6 @@ An `operate` control Write keeps SID `9000012` silent and still hits control_act
 From the Suricata source tree:
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-setting-change-control --exact --debug-failed
 ```

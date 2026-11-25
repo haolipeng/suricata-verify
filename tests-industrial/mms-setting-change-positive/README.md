@@ -15,6 +15,6 @@ SID `9000012` alerts on a one-item VMD integer Write that exposes `write_target`
 From the Suricata source tree:
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-setting-change-positive --exact --debug-failed
 ```

@@ -9,6 +9,6 @@
 # Run
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mysql-13306-invalid-default --exact --debug-failed
 ```

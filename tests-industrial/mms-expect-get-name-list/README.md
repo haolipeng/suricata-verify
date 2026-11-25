@@ -9,6 +9,6 @@ GetNameList 最小样本有 1 条 malformed_data、1 条 get_name_list、1 条 n
 # Run
 
 ```bash
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial \
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial \
   mms-expect-get-name-list --exact --debug-failed
 ```

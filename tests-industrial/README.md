@@ -12,12 +12,12 @@
 从包含本项目协议扩展的 Suricata 构建目录运行：
 
 ```bash
-bash tests/run_e2e_verify.sh --no-validation -j 4
+bash tests/run_e2e_verify.sh -j 4
 # 或直接调用框架：
-../suricata-verify/run.py --no-validation --testdir ../suricata-verify/tests-industrial mms-name-list- -j 4
+../suricata-verify/run.py --testdir ../suricata-verify/tests-industrial mms-name-list- -j 4
 ```
 
-当前通用 EVE schema 未声明项目扩展对象，使用 `--no-validation`；case 的 YAML 和 shell 字段检查仍执行。
+默认执行 `etc/schema.json` 校验。case 的 YAML 和 shell 字段检查仍执行。
 每个 case 的输入、预期和依赖见各自 README。正式执行后，输出保存在各 case 的 `output/`。
 
 更名前基线为 67 通过、2 失败、0 跳过：GOOSE 统计检查与 S7Comm 字段断言存在失败。
