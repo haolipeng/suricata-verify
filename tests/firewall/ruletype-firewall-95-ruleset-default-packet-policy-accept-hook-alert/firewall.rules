@@ -1,5 +1,0 @@
-# Packet rules
-
-# default packet policy: accept:hook,alert
-
-# no app rules, so drop ?

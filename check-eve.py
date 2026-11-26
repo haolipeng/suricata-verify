@@ -36,6 +36,8 @@ try:
 except:
     HAVE_PY = False
 
+from run import list_eve_files
+
 
 class DuplicateKeyError(Exception):
     pass
@@ -142,10 +144,11 @@ def main():
             tdir = argfile
 
     if isDirectory:
-        # os.walk for eve.json files and validate each one
+        # os.walk for EVE JSON files and validate each one
         for dirpath, dirnames, filenames in os.walk(tdir):
-            if 'eve.json' in filenames:
-                status = validate_json(args, os.path.join(dirpath, 'eve.json'), schema)
+            eve_files = list_eve_files(dirpath)
+            for eve_file in eve_files:
+                status = validate_json(args, eve_file, schema)
                 checked += 1
                 if status == "OK":
                     passed += 1

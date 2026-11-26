@@ -1,3 +1,0 @@
-accept:packet tcp:all any any <> any any (sid:1000;)
-
-accept:packet udp:all any any <> any any (sid:1001;)

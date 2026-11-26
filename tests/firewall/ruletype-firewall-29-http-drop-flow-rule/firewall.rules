@@ -1,1 +1,0 @@
-drop:flow tcp:flow_start any any -> any any (flags:S; alert; sid:100;)

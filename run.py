@@ -438,7 +438,7 @@ def find_value(name, obj):
         else:
             name = part
 
-        if not name in obj:
+        if not isinstance(obj, dict) or name not in obj:
             return None
         obj = obj[name]
 
@@ -449,6 +449,32 @@ def find_value(name, obj):
                 return None
 
     return obj
+
+
+def list_eve_files(directory):
+    """Return all EVE JSON files in deterministic order (empty list if none)."""
+    return sorted(
+        path for path in glob.glob(os.path.join(directory, "eve*.json"))
+        if os.path.isfile(path)
+    )
+
+
+def find_eve_files(outdir):
+    """Return all EVE JSON files in deterministic order."""
+    files = list_eve_files(outdir)
+    if not files:
+        raise TestError("No EVE JSON file found in %s" % outdir)
+    return files
+
+
+def find_eve_file(outdir):
+    """Return the first EVE JSON file, for checks that name one file."""
+    return find_eve_files(outdir)[0]
+
+
+def resolve_retry_attempts(config):
+    """Return how many times a test should run, matching historical retry semantics."""
+    return config.get("retry", 1)
 
 
 def is_version_compatible(version, suri_version, expr):
@@ -484,7 +510,7 @@ class FileCompareCheck:
         if self.cwd and not os.path.isabs(filename):
             filename = os.path.join(self.cwd, filename)
         try:
-            if filecmp.cmp(expected, filename):
+            if filecmp.cmp(expected, filename, shallow=False):
                 return True
             else:
                 raise TestError("%s %s \nFAILED: verification failed" % (expected, filename))
@@ -528,12 +554,12 @@ class StatsCheck:
 
     def run(self):
         stats = None
-        eve_json_path = os.path.join(self.outdir, "eve.json")
-        with open(eve_json_path, "r") as fileobj:
-            for line in fileobj:
-                event = json.loads(line)
-                if event["event_type"] == "stats":
-                    stats = event["stats"]
+        for eve_json_path in find_eve_files(self.outdir):
+            with open(eve_json_path, "r") as fileobj:
+                for line in fileobj:
+                    event = json.loads(line)
+                    if event.get("event_type") == "stats":
+                        stats = event.get("stats")
         for key in self.config:
             val = find_value(key, stats)
             if val != self.config[key]:
@@ -563,17 +589,19 @@ class FilterCheck:
             json_filename = self.config["filename"]
             if not os.path.isabs(json_filename):
                 json_filename = os.path.join(self.outdir, json_filename)
-        else:
-            json_filename = os.path.join(self.outdir, "eve.json")
-        if not os.path.exists(json_filename):
-            raise TestError("%s does not exist" % (json_filename))
-
         count = 0
-        with open(json_filename, "r", encoding="utf-8") as fileobj:
-            for line in fileobj:
-                event = json.loads(line)
-                if self.match(event):
-                    count += 1
+        if "filename" in self.config:
+            json_filenames = [json_filename]
+        else:
+            json_filenames = find_eve_files(self.outdir)
+        for json_filename in json_filenames:
+            if not os.path.exists(json_filename):
+                raise TestError("%s does not exist" % (json_filename))
+            with open(json_filename, "r", encoding="utf-8") as fileobj:
+                for line in fileobj:
+                    event = json.loads(line)
+                    if self.match(event):
+                        count += 1
         if count == self.config["count"]:
             return True
         if "comment" in self.config:
@@ -607,16 +635,16 @@ class FilterCheck:
             else:
                 val = find_value(key, event)
                 if key.endswith("__find"):
-                    if val.find(expected) < 0:
+                    if not isinstance(val, str) or val.find(expected) < 0:
                         return False
                 elif key.endswith("__contains"):
-                    if not expected in val:
+                    if not isinstance(val, (str, list, tuple, dict)) or expected not in val:
                         return False
                 elif key.endswith("__startswith"):
-                    if not val.startswith(expected):
+                    if not isinstance(val, str) or not val.startswith(expected):
                         return False
                 elif key.endswith("__endswith"):
-                    if not val.endswith(expected):
+                    if not isinstance(val, str) or not val.endswith(expected):
                         return False
                 elif val != expected:
                     if str(val) == str(expected):
@@ -769,6 +797,7 @@ class TestRunner:
         env["TZ"] = "UTC"
         env["TEST_DIR"] = self.directory
         env["OUTPUT_DIR"] = self.output
+        env["VERIFY_DIR"] = TOPDIR
         if not "ASAN_OPTIONS" in env:
             env["ASAN_OPTIONS"] = "detect_leaks=1"
         if self.config.get("env"):
@@ -823,7 +852,7 @@ class TestRunner:
         else:
             expected_exit_code = 0
 
-        retries = self.config.get("retry", 1)
+        retries = resolve_retry_attempts(self.config)
 
         while True:
             retries -= 1
@@ -1109,6 +1138,9 @@ class TestRunner:
         test."""
         if os.path.exists(os.path.join(self.directory, "suricata.yaml")):
             return os.path.join(self.directory, "suricata.yaml")
+        repository_yaml = os.path.join(TOPDIR, "suricata.yaml")
+        if os.path.exists(repository_yaml):
+            return repository_yaml
         return os.path.join(self.cwd, "suricata.yaml")
 
     def start_reader(self, input, output):

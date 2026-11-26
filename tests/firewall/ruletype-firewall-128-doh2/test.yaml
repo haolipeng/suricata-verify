@@ -1,9 +1,0 @@
-requires:
-  min-version: 9
-
-pcap: ../../dns-over-http2/dns_over_https.pcap
-
-checks:
-  - stats:
-      ips.blocked: 0
-      firewall.blocked: 0

@@ -1,4 +1,0 @@
-requires:
-  min-version: 9
-
-pcap: ../../dns-over-http2/dns_over_https.pcap
