@@ -2,6 +2,9 @@ requires:
   min-version: 7
 
 args:
+# Repo suricata.yaml disables pcap-file checksum-checks; re-enable so
+# tcpv4-csum can see invalid checksums (PKT_IGNORE_CHECKSUM otherwise).
+- --set pcap-file.checksum-checks=yes
 - --set stream.checksum-validation=yes
 
 checks:
