@@ -9,7 +9,7 @@ checks:
       count: 1
       match:
         event_type: stats
-        stats.app_layer.error.tls.parser: 0
+        not-has-key: stats.app_layer.error.tls.parser
   - filter:
       count: 1
       match:

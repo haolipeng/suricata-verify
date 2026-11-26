@@ -125,4 +125,8 @@ checks:
 - stats:
     decoder.pkts: 60
     decoder.bytes: 26866
-    decoder.invalid: 0
+- filter:
+    count: 1
+    match:
+      event_type: stats
+      not-has-key: stats.decoder.invalid

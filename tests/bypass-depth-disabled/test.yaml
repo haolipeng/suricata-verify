@@ -13,6 +13,6 @@ checks:
       count: 1
       match:
         event_type: stats
-  - stats:
-      flow_bypassed.local_pkts: 0
-      flow_bypassed.local_bytes: 0
+        not-has-key:
+          - stats.flow_bypassed.local_pkts
+          - stats.flow_bypassed.local_bytes

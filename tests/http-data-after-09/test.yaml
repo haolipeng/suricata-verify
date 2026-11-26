@@ -9,4 +9,4 @@ checks:
       count: 1
       match:
         event_type: stats
-        stats.app_layer.error.http.parser: 0
+        not-has-key: stats.app_layer.error.http.parser

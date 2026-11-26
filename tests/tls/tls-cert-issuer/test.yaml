@@ -21,4 +21,8 @@ checks:
 
   - stats:
       app_layer.flow.tls: 5
-      app_layer.tx.tls: 0
+  - filter:
+      count: 1
+      match:
+        event_type: stats
+        not-has-key: stats.app_layer.tx.tls

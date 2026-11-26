@@ -26,4 +26,4 @@ checks:
       match:
         event_type: stats
         stats.tcp.urg: 64000
-        stats.tcp.reassembly_gap: 0
+        not-has-key: stats.tcp.reassembly_gap
