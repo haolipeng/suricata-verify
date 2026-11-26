@@ -1,4 +1,5 @@
 output/
 /private
 *~
+__pycache__/
 tests/datasets-bug-5109/datasets.csv

@@ -1,3 +1,6 @@
+requires:
+  lt-version: 8
+
 checks:
   - filter:
       count: 1
