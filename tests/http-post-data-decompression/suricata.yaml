@@ -10,6 +10,6 @@ outputs:
         - http:
             dump-all-headers: both
         - alert:
-            http-body: yes           # Requires metadata; enable dumping of HTTP body in Base64
-            http-body-printable: yes # Requires metadata; enable dumping of HTTP body in printable format
+            # http-body fields require schema.json from Suricata >= 8.0.5 (#8162).
+            # Decompression is still covered by http_client_body / http.response_body rules.
 
