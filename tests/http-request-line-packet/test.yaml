@@ -1,7 +1,7 @@
 requires:
   min-version: 7
 
-pcap: ../firewall/ruletype-firewall-31-retrans-of-drop/input.pcap
+pcap: input.pcap
 
 args:
   - --simulate-ips

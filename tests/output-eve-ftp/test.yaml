@@ -1,4 +1,4 @@
-pcap: ../bug-3519/input.pcap
+pcap: input.pcap
 
 checks:
   - filter:

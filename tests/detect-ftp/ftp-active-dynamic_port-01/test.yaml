@@ -1,4 +1,4 @@
-pcap: ../../bug-3519/input.pcap
+pcap: ../ftp-shared.pcap
 
 requires:
   min-version: 8
