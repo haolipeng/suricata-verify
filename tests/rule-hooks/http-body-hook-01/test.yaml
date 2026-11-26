@@ -23,10 +23,10 @@ checks:
       event_type: alert
       alert.signature_id: 3 # header
 - filter:
-    count: 443
-    match:
-      event_type: alert
-      alert.signature_id: 4 # body update
+      count: 444
+      match:
+        event_type: alert
+        alert.signature_id: 4 # body update
 - filter:
     count: 1
     match:
