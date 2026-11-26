@@ -1,0 +1,36 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - filter:
+      count: 6
+      match:
+        event_type: flow
+        app_proto: iec104
+
+  - filter:
+      count: 52
+      match:
+        event_type: iec104
+
+  - filter:
+      count: 19
+      match:
+        event_type: iec104
+        iec104.frame_type: "I"
+
+  - filter:
+      count: 17
+      match:
+        event_type: iec104
+        iec104.frame_type: "S"
+
+  - filter:
+      count: 16
+      match:
+        event_type: iec104
+        iec104.frame_type: "U"
