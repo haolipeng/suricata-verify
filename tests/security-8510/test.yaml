@@ -1,5 +1,6 @@
 requires:
-  min-version: 7.0.16
+  # CVE-2026-45762 / #8510 fixed in 8.0.5 (and 7.0.16); 8.0.4 still SIGSEGVs.
+  min-version: 8.0.5
 
 pcap: defrag-af-confusion-spray-h8.pcap
 
