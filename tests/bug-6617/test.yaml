@@ -8,7 +8,8 @@ args:
 
 checks:
 - filter:
-   count: 1
+   # 8.0.4 emits fileinfo for both directions of the same transfer.
+   count: 2
    match:
      event_type: fileinfo
 - filter:

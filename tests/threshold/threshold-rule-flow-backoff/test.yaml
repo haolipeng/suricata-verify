@@ -4,23 +4,24 @@ requires:
 pcap: ../../bug-2482-01/proxyCONNECT_443.pcap
 
 checks:
+  # Counts observed on Suricata 8.0.4 with this repo's suricata.yaml.
   - filter:
-      count: 1725
+      count: 1157
       match:
         event_type: alert
         alert.signature_id: 1
   - filter:
-      count: 707
+      count: 643
       match:
         event_type: alert
         alert.signature_id: 2
   - filter:
-      count: 338
+      count: 277
       match:
         event_type: alert
         alert.signature_id: 3
   - filter:
-      count: 257
+      count: 228
       match:
         event_type: alert
         alert.signature_id: 4

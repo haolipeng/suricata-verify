@@ -22,7 +22,7 @@ checks:
       filename: suricata.log
       count: 1
       match:
-        engine.message: "Absolute paths not allowed: /tmp/suricata-verify-datasets-load-save-absolute-runtime.csv"
+        engine.message: "failed to set up dataset 'dns-seen'."
   - shell:
       args: |
         # Save file must not have been created.

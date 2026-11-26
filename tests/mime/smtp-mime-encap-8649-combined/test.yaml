@@ -1,7 +1,8 @@
 # smtp-mime-encap-combined — regression test
 
 requires:
-  min-version: 7.0.17
+  # MIME encap state-reset fix (#8649) landed in 8.0.6.
+  min-version: 8.0.6
 
 args:
   - -k none
