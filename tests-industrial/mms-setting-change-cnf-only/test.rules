@@ -1,0 +1,8 @@
+#
+# 工控-内置检查 / 配置修改
+# OT configuration-change: MMS 保护定值三段式（进入编辑 → 写定值 → 确认生效=TRUE）
+# flowbits: mms.setting.edit / mms.setting.body；无时间窗；中间写不单独告警
+#
+alert tcp any any -> any 102 (msg:"MMS 定值进入编辑 || MMS 写定值组进入编辑（EditSG），置位定值编辑流程标记不告警"; flow:established,to_server; app-layer-protocol:iec61850-mms; iec61850_mms.service; content:"write"; iec61850_mms.write_variable; pcre:"/SGCB\$EditSG/"; flowbits:set,mms.setting.edit; flowbits:noalert; classtype:policy-violation; sid:9000020; rev:2; metadata:signature_severity Critical, created_at 2026_11_27, updated_at 2026_11_27;)
+alert tcp any any -> any 102 (msg:"MMS 定值本体写入 || MMS 对 PTOC/PDIS/PDIF 定值对象写入，推进定值流程标记不告警"; flow:established,to_server; app-layer-protocol:iec61850-mms; iec61850_mms.service; content:"write"; iec61850_mms.write_variable; pcre:"/(?:PTOC|PDIS|PDIF)[0-9A-Za-z_]*\$.*(?:\$SE\$|setMag|setVal|\$enable)/"; flowbits:isset,mms.setting.edit; flowbits:set,mms.setting.body; flowbits:noalert; classtype:policy-violation; sid:9000021; rev:2; metadata:signature_severity Critical, created_at 2026_11_27, updated_at 2026_11_27;)
+alert tcp any any -> any 102 (msg:"MMS 定值确认生效 || MMS 在定值编辑并写入本体后写确认生效（CnfEdit=TRUE）"; flow:established,to_server; app-layer-protocol:iec61850-mms; iec61850_mms.service; content:"write"; iec61850_mms.write_variable; pcre:"/SGCB\$CnfEdit/"; iec61850_mms.write_value; content:"boolean:true"; startswith; endswith; flowbits:isset,mms.setting.body; flowbits:unset,mms.setting.edit; flowbits:unset,mms.setting.body; classtype:policy-violation; sid:9000022; rev:2; metadata:signature_severity Critical, created_at 2026_11_27, updated_at 2026_11_27;)

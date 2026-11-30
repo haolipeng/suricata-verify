@@ -11,16 +11,41 @@ checks:
       match:
         event_type: alert
         app_proto: iec61850-mms
-        alert.signature_id: 9000012
+        alert.signature_id: 9000022
+
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 9000020
+
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 9000021
 
   - filter:
       count: 1
       match:
         event_type: iec61850_mms
         iec61850_mms.direction: request
-        iec61850_mms.pdu_type: confirmed_request
-        iec61850_mms.invoke_id: 0
         iec61850_mms.service: write
-        iec61850_mms.write_items.__len: 1
-        iec61850_mms.write_items[0].variable.canonical: vmd_specific:mu
-        iec61850_mms.write_items[0].data.canonical: integer:0
+        iec61850_mms.write_items[0].variable.item: LLN0$SGCB$EditSG
+
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: request
+        iec61850_mms.service: write
+        iec61850_mms.write_items[0].variable.item: PTOC1$SE$OpDlTmms$setVal
+
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: request
+        iec61850_mms.service: write
+        iec61850_mms.write_items[0].variable.item: LLN0$SGCB$CnfEdit
+        iec61850_mms.write_items[0].data.value: true
