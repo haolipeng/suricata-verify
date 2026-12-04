@@ -1,0 +1,28 @@
+{
+  "service": "write",
+  "invoke_id": 2,
+  "request": {
+    "write_items": [
+      {
+        "variable": {"scope": "domain_specific", "domain": "LD1", "item": "XCBR1$CO$Pos"},
+        "data": {
+          "type": "structure",
+          "children": [
+            {"index": 0, "type": "boolean", "value": true},
+            {"index": 1, "type": "unsigned", "value": 7}
+          ]
+        }
+      },
+      {
+        "variable": {"scope": "vmd_specific", "item": "GlobalWrite"},
+        "data": {"type": "visible-string", "value": "ON"}
+      }
+    ]
+  },
+  "response": {
+    "write_results": [
+      {"success": true, "$absent": ["error"]},
+      {"success": false, "error": "object-access-denied"}
+    ]
+  }
+}

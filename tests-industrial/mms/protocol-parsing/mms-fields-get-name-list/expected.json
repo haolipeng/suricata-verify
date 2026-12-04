@@ -1,0 +1,13 @@
+{
+  "service": "get_name_list",
+  "invoke_id": 0,
+  "request": {
+    "object_class": "named_variable",
+    "object_scope": "vmd_specific"
+  },
+  "response": {
+    "identifiers": ["mu"],
+    "identifier_count": 1,
+    "more_follows": false
+  }
+}

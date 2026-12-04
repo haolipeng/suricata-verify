@@ -1,0 +1,25 @@
+{
+  "service": "read",
+  "invoke_id": 100,
+  "request": {
+    "variables": [
+      {"scope": "domain_specific", "domain": "IED1LD0", "item": "ST$Structure"}
+    ]
+  },
+  "response": {
+    "result_count": 1,
+    "results": [
+      {
+        "success": true,
+        "data": {
+          "type": "structure",
+          "children": [
+            {"index": 0, "type": "boolean", "value": false},
+            {"index": 1, "type": "unsigned", "value": 42},
+            {"index": 2, "type": "visible-string", "value": "S"}
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - shell:
+      args: >-
+        python3 "$VERIFY_DIR/util/check_mms_fields.py"
+        --eve eve.json --expected "$TEST_DIR/expected.json"
