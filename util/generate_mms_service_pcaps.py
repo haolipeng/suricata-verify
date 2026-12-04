@@ -6,7 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 from struct import pack
 
-from scapy.all import Ether, IP, TCP, rdpcap, wrpcap
+from scapy.all import Ether, IP, IPv6, PcapReader, TCP, wrpcap
 
 
 TESTDIR = Path(__file__).resolve().parents[1] / "tests-industrial" / "mms" / "protocol-parsing"
@@ -120,10 +120,58 @@ def data_transfer(pdu):
 
 
 def negotiation_template():
-    # The template has duplicate frames. Take the first copy of COTP CR/CC
-    # and ACSE AARQ/AARE (with the embedded MMS Initiate request/response).
-    packets = rdpcap(str(TEMPLATE), count=19)
-    return tuple(bytes(packets[frame - 1][TCP].payload) for frame in (7, 11, 15, 19))
+    stages = (
+        (True, 0xE, None, "COTP connection request"),
+        (False, 0xD, None, "COTP connection confirm"),
+        (True, 0xF, 0x0D, "MMS Initiate request (Session CONNECT)"),
+        (False, 0xF, 0x0E, "MMS Initiate response (Session ACCEPT)"),
+    )
+    payloads = []
+    connection = None
+    with PcapReader(str(TEMPLATE)) as packets:
+        for packet in packets:
+            tcp = packet.getlayer(TCP)
+            network = packet.getlayer(IP) or packet.getlayer(IPv6)
+            if tcp is None or network is None:
+                continue
+            payload = bytes(tcp.payload)
+            if (
+                len(payload) < 6
+                or payload[:2] != b"\x03\x00"
+                or int.from_bytes(payload[2:4], "big") != len(payload)
+            ):
+                continue
+
+            from_client, cotp_type, session_type, _ = stages[len(payloads)]
+            cotp_length = payload[4]
+            session_offset = 5 + cotp_length
+            min_cotp_length = 2 if session_type is not None else 6
+            if (
+                cotp_length < min_cotp_length
+                or session_offset > len(payload)
+                or payload[5] >> 4 != cotp_type
+            ):
+                continue
+
+            flow = ((network.src, tcp.sport), (network.dst, tcp.dport))
+            if connection is None:
+                if tcp.dport != 102:
+                    continue
+                connection = flow
+            elif flow != (connection if from_client else connection[::-1]):
+                continue
+
+            if session_type is not None and (
+                session_offset == len(payload) or payload[session_offset] != session_type
+            ):
+                continue
+
+            payloads.append(payload)
+            if len(payloads) == len(stages):
+                return tuple(payloads)
+
+    missing = stages[len(payloads)][3]
+    raise ValueError(f"{TEMPLATE}: missing {missing}")
 
 
 def advertise_service(initiate, support_bit):
