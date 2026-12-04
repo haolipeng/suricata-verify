@@ -14,11 +14,12 @@ import tempfile
 import unittest
 
 BASE = Path(__file__).resolve().parents[1]
+CASES = BASE / "tests-industrial/mms/protocol-parsing"
 
 
 class NameListCheckerTests(unittest.TestCase):
     def load(self, scenario):
-        case = BASE / f"tests-industrial/mms-name-list-{scenario}"
+        case = CASES / f"mms-name-list-{scenario}"
         events = [json.loads(line) for line in (case / "output/eve.json").read_text().splitlines()]
         expected = json.loads((case / "expected.json").read_text())
         return case, events, expected
@@ -32,7 +33,7 @@ class NameListCheckerTests(unittest.TestCase):
                                   capture_output=True, text=True)
 
     def test_original_outputs(self):
-        cases = sorted((BASE / "tests-industrial").glob("mms-name-list-*"))
+        cases = sorted(CASES.glob("mms-name-list-*"))
         self.assertEqual(len(cases), 8, "expected all 8 formal cases")
         for case in cases:
             with self.subTest(case=case.name):

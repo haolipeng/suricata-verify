@@ -13,7 +13,7 @@ import tempfile
 import unittest
 
 BASE = Path(__file__).resolve().parents[1]
-CASE = BASE / 'tests-industrial/mms-data-read-wide-structure'
+CASE = BASE / 'tests-industrial/mms/protocol-parsing/mms-data-read-wide-structure'
 
 
 class CheckerRejectionTests(unittest.TestCase):

@@ -9,7 +9,7 @@ from struct import pack
 from scapy.all import Ether, IP, TCP, rdpcap, wrpcap
 
 
-TESTDIR = Path(__file__).resolve().parents[1] / "tests-industrial"
+TESTDIR = Path(__file__).resolve().parents[1] / "tests-industrial" / "mms" / "protocol-parsing"
 TEMPLATE = TESTDIR / "mms-expect-named-list" / "input.pcap"
 
 
@@ -188,7 +188,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=TESTDIR,
-        help="parent directory for the generated test fixtures (default: tests-industrial)",
+        help="parent directory for the generated test fixtures (default: tests-industrial/mms/protocol-parsing)",
     )
     output_dir = parser.parse_args().output_dir
     template = negotiation_template()
