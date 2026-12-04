@@ -1,12 +1,52 @@
 import os
 import json
+from pathlib import Path
 import tempfile
 import unittest
 
 import run
 
 
+class TestConfigTests(unittest.TestCase):
+    def test_rejects_invalid_yaml_with_location(self):
+        with tempfile.TemporaryDirectory() as directory:
+            config_path = Path(directory) / "test.yaml"
+            config_path.write_text("checks:\n  @invalid: 8\n", encoding="utf-8")
+            runner = run.TestRunner.__new__(run.TestRunner)
+            runner.directory = directory
+            runner.config = None
+
+            with self.assertRaises(run.TestError) as error:
+                runner.load_config()
+
+            self.assertIn(str(config_path), str(error.exception))
+            self.assertIn("line 2, column 3", str(error.exception))
+
+    def test_accepts_yaml_without_eve_checks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            config_path = Path(directory) / "test.yaml"
+            for config in ("", "args:\n  - -k none\n"):
+                with self.subTest(config=config):
+                    config_path.write_text(config, encoding="utf-8")
+                    runner = run.TestRunner.__new__(run.TestRunner)
+                    runner.directory = directory
+                    runner.config = None
+
+                    runner.load_config()
+
+                    self.assertEqual(
+                        runner.check(), {"success": 1, "failure": 0, "skipped": 0}
+                    )
+
+
 class RunChecksTests(unittest.TestCase):
+    def test_rejects_unknown_check_type(self):
+        runner = run.TestRunner.__new__(run.TestRunner)
+        runner.config = {"checks": [{"filtter": {"count": 1, "match": {"event_type": "alert"}}}]}
+
+        with self.assertRaisesRegex(run.TestError, "Check #1: unknown check type: filtter"):
+            runner.check()
+
     def test_file_compare_checks_content_when_metadata_matches(self):
         with tempfile.TemporaryDirectory() as directory:
             expected = os.path.join(directory, "expected")

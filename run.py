@@ -30,6 +30,7 @@ import os.path
 import subprocess
 import threading
 import shutil
+import tempfile
 import string
 import argparse
 import yaml
@@ -123,6 +124,43 @@ class SelfTest(unittest.TestCase):
         self.assertTrue(comp.is_lt(SuricataVersion(6, 0, 0), SuricataVersion(6, 1, 1)))
         self.assertFalse(comp.is_lt(SuricataVersion(6, 1, 2), SuricataVersion(6, 1, 1)))
         self.assertTrue(comp.is_lt(SuricataVersion(6, 0, 0), SuricataVersion(7, 0, 0)))
+
+class CaseSelectionTests(unittest.TestCase):
+    def setUp(self):
+        suite = tempfile.TemporaryDirectory()
+        self.addCleanup(suite.cleanup)
+        self.root = suite.name
+        self.basic = os.path.join(self.root, "goose", "goose-basic")
+        self.other = os.path.join(self.root, "iec104-basic")
+        for case in (self.basic, self.other):
+            os.makedirs(case)
+            with open(os.path.join(case, "test.yaml"), "w") as config:
+                config.write("{}\n")
+        os.mkdir(os.path.join(self.root, "not-a-case"))
+
+    def test_each_requested_pattern_must_match_a_case(self):
+        for exact, patterns in ((True, ["goose-baisc"]),
+                                (True, ["goose-basic", "not-a-case"]),
+                                (False, ["goose-", "unknown-"])):
+            with self.subTest(patterns=patterns):
+                with self.assertRaisesRegex(ValueError, patterns[-1]):
+                    select_tests(self.root, patterns, exact)
+
+    def test_overlapping_patterns_schedule_each_case_once(self):
+        self.assertEqual(select_tests(self.root, ["goose-", "basic"], False),
+                         sorted([self.basic, self.other]))
+        exact_names = ["goose-basic", os.sep + os.path.relpath(self.basic, self.root)]
+        self.assertEqual(select_tests(self.root, exact_names, True), [self.basic])
+
+    def test_exclusions_and_empty_selection(self):
+        self.assertEqual(select_tests(self.root, [], False, ["goose-"]), [self.other])
+        self.assertEqual(select_tests(self.root, ["goose-basic", "iec104-basic"], True,
+                                      ["goose-basic"]), [self.other])
+        with self.assertRaisesRegex(ValueError, "no test cases"):
+            select_tests(self.root, [], False, ["basic"])
+        with self.assertRaisesRegex(ValueError, "no test cases"):
+            select_tests(os.path.join(self.root, "not-a-case"), [], False)
+
 
 class TestError(Exception):
     pass
@@ -691,12 +729,13 @@ class TestRunner:
         self.suricata_config.load_config(self.get_suricata_yaml_path())
 
     def load_config(self):
-        if os.path.exists(os.path.join(self.directory, "test.yaml")):
+        config_path = os.path.join(self.directory, "test.yaml")
+        if os.path.exists(config_path):
             try:
-                self.config = yaml.safe_load(
-                    open(os.path.join(self.directory, "test.yaml"), "rb"))
-            except yaml.scanner.ScannerError as e:
-                print(str(e))
+                with open(config_path, "rb") as config_file:
+                    self.config = yaml.safe_load(config_file)
+            except yaml.YAMLError as error:
+                raise TestError(f"Invalid YAML in {config_path}: {error}") from error
         if self.config is None:
             self.config = {}
 
@@ -1011,14 +1050,14 @@ class TestRunner:
         self.pre_check()
         if "checks" in self.config:
             self.reset_count(count)
-            for check_count, check in enumerate(self.config["checks"]):
+            for test_num, check in enumerate(self.config["checks"], start=1):
                 for key in check:
                     if key in ["filter", "shell", "stats", "file-compare"]:
                         func = getattr(self, "perform_{}_checks".format(key.replace("-","_")))
                         count = func(check=check[key], count=count,
-                                test_num=check_count + 1, test_name=os.path.basename(self.directory))
+                                test_num=test_num, test_name=os.path.basename(self.directory))
                     else:
-                        print("FAIL: Unknown check type: {}".format(key))
+                        raise TestError(f"Check #{test_num}: unknown check type: {key}")
 
         if count["failure"] or count["skipped"]:
             return count
@@ -1184,10 +1223,10 @@ def run_test(dirpath, args, cwd, suricata_config):
     if args.outdir:
         outdir = os.path.join(os.path.realpath(args.outdir), name, "output")
 
-    test_runner = TestRunner(
-        cwd, dirpath, outdir, suricata_config, args.verbose, args.force,
-        args.quiet)
     try:
+        test_runner = TestRunner(
+            cwd, dirpath, outdir, suricata_config, args.verbose, args.force,
+            args.quiet)
         results = test_runner.run(outdir)
         if results["failure"] > 0:
             with lock:
@@ -1273,6 +1312,32 @@ def build_eve_validator():
             "{} build --release".format(cargo), cwd=os.path.join(TOPDIR, "eve-validator"),
             shell=True, env=env)
 
+def select_tests(testdir, patterns, exact, skip_patterns=()):
+    """Resolve every inclusion selector against discovered cases, then apply exclusions."""
+    def matches(pattern, path):
+        if exact:
+            return pattern == path or pattern == os.path.basename(path)
+        return pattern in path
+
+    selected = []
+    unmatched = set(patterns)
+    for directory, children, files in os.walk(testdir, followlinks=True):
+        if directory == testdir or "test.yaml" not in files:
+            continue
+        children.clear()
+        path = os.sep + os.path.relpath(directory, testdir)
+        matching = [pattern for pattern in patterns if matches(pattern, path)]
+        unmatched.difference_update(matching)
+        if (not patterns or matching) and not any(matches(p, path) for p in skip_patterns):
+            selected.append(directory)
+
+    if unmatched:
+        raise ValueError("unmatched test selectors: " + ", ".join(sorted(unmatched)))
+    if not selected:
+        raise ValueError("no test cases selected in " + testdir)
+    return sorted(selected)
+
+
 def main():
     global TOPDIR
     global args
@@ -1316,6 +1381,12 @@ def main():
         return unittest.main(argv=[sys.argv[0]])
 
     TOPDIR = os.path.abspath(os.path.dirname(sys.argv[0]))
+    testdir = os.path.abspath(args.testdir or os.path.join(TOPDIR, "tests"))
+    try:
+        tests = select_tests(testdir, args.patterns, args.exact,
+                             args.skip_tests.split(",") if args.skip_tests else ())
+    except ValueError as error:
+        parser.error(str(error))
 
     # Get the current working directory, which should be the top
     # suricata source directory.
@@ -1365,53 +1436,6 @@ def main():
             print("error: suricatasc binary is missing")
 
     suricata_config.valgrind = args.valgrind
-    tdir = os.path.join(TOPDIR, "tests")
-    if args.testdir:
-        tdir = os.path.abspath(args.testdir)
-    # First gather the tests so we can run them in alphabetic order.
-    tests = []
-    for dirpath, dirnames, filenames in os.walk(tdir, followlinks = True):
-        # The top directory is not a test...
-        if dirpath == os.path.join(TOPDIR, "tests"):
-            continue
-        if dirpath == tdir:
-            continue
-        basename = os.path.basename(dirpath)
-        parent = dirpath.replace(tdir, "")
-        if args.skip_tests:
-            skip_tests_opt = False
-            patterns = args.skip_tests.split(",")
-            for pattern in patterns:
-                if args.exact:
-                    if pattern == parent or pattern == basename:
-                        skip_tests_opt = True
-                        break
-                elif parent.find(pattern) > -1:
-                    skip_tests_opt = True
-                    break
-            if skip_tests_opt:
-                continue
-
-        # Check if there are sub-test directories
-        if "test.yaml" in filenames:
-            # gets used by os.walk in this for loop
-            dirnames[0:] = []
-        else:
-            continue
-
-        if not args.patterns:
-            tests.append(dirpath)
-        else:
-            for pattern in args.patterns:
-                if args.exact:
-                    if pattern == parent or pattern == basename:
-                        tests.append(dirpath)
-                # also check the parent dir of the test for pattern
-                elif parent.find(pattern) > -1:
-                    tests.append(dirpath)
-
-    # Sort alphabetically.
-    tests.sort()
 
     try:
         run_parallel(args.j, tests, args, cwd, suricata_config)
