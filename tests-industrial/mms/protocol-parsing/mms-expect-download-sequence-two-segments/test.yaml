@@ -1,0 +1,82 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: initiate_download_sequence
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.direction: request
+        iec61850_mms.invoke_id: 301
+        iec61850_mms.domain_name: IED1LD0
+        iec61850_mms.domain_capabilities: [firmware]
+        iec61850_mms.domain_sharable: false
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: initiate_download_sequence
+        iec61850_mms.pdu_type: confirmed_response
+        iec61850_mms.direction: response
+        iec61850_mms.invoke_id: 301
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: download_segment
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.direction: request
+        iec61850_mms.invoke_id: 302
+        iec61850_mms.domain_name: IED1LD0
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: download_segment
+        iec61850_mms.pdu_type: confirmed_response
+        iec61850_mms.direction: response
+        iec61850_mms.invoke_id: 302
+        iec61850_mms.domain_data_length: 16
+        iec61850_mms.domain_more_follows: true
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: download_segment
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.direction: request
+        iec61850_mms.invoke_id: 303
+        iec61850_mms.domain_name: IED1LD0
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: download_segment
+        iec61850_mms.pdu_type: confirmed_response
+        iec61850_mms.direction: response
+        iec61850_mms.invoke_id: 303
+        iec61850_mms.domain_data_length: 16
+        iec61850_mms.domain_more_follows: false
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: terminate_download_sequence
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.direction: request
+        iec61850_mms.invoke_id: 304
+        iec61850_mms.domain_name: IED1LD0
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: terminate_download_sequence
+        iec61850_mms.pdu_type: confirmed_response
+        iec61850_mms.direction: response
+        iec61850_mms.invoke_id: 304
