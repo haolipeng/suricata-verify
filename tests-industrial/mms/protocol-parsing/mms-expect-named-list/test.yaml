@@ -26,8 +26,13 @@ checks:
       count: 1
       match:
         event_type: iec61850_mms
+        iec61850_mms.service: get_named_variable_list_attributes
+        iec61850_mms.pdu_type: confirmed_response
+        iec61850_mms.direction: response
+        iec61850_mms.invoke_id: 1503081
         iec61850_mms.mms_deletable: false
         iec61850_mms.variable_count: 20
+        iec61850_mms.variable_list_truncated: false
   - filter:
       count: 1
       match:

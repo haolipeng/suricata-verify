@@ -1,0 +1,19 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: get_name_list
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.direction: request
+        iec61850_mms.invoke_id: 1
+        iec61850_mms.object_class: domain
+        iec61850_mms.object_scope: vmd_specific
+        iec61850_mms.continue_after: generic

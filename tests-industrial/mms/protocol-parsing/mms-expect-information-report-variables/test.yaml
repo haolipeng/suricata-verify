@@ -1,0 +1,37 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+  - --set app-layer.protocols.iec61850-mms.detection-ports.dp=1102
+  - --set app-layer.protocols.iec61850-mms.detection-ports.sp=1102
+  - --set app-layer.protocols.iec61850-mms.log-information-report=yes
+  - --set app-layer.protocols.iec61850-mms.log-information-report-values=yes
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        src_port: 1102
+        dest_port: 60710
+        iec61850_mms.service: information_report
+        iec61850_mms.pdu_type: unconfirmed
+        iec61850_mms.direction: response
+        iec61850_mms.variables.__len: 2
+        iec61850_mms.variables[0].scope: domain_specific
+        iec61850_mms.variables[0].domain: interop
+        iec61850_mms.variables[0].item: integer
+        iec61850_mms.variables[1].scope: domain_specific
+        iec61850_mms.variables[1].domain: interop
+        iec61850_mms.variables[1].item: boolean
+        iec61850_mms.result_count: 2
+        iec61850_mms.results.__len: 2
+        iec61850_mms.results[0].success: true
+        iec61850_mms.results[0].data.type: integer
+        iec61850_mms.results[0].data.value: -123
+        iec61850_mms.results[1].success: true
+        iec61850_mms.results[1].data.type: boolean
+        iec61850_mms.results[1].data.value: true
+        iec61850_mms.truncated: false
