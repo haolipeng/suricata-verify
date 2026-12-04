@@ -1,0 +1,34 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+
+checks:
+  - filter:
+      count: 0
+      match:
+        event_type: anomaly
+        anomaly.event: malformed_data
+  - filter:
+      count: 2
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: get_program_invocation_attributes
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: get_program_invocation_attributes
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.direction: request
+        iec61850_mms.invoke_id: 7
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: get_program_invocation_attributes
+        iec61850_mms.pdu_type: confirmed_response
+        iec61850_mms.direction: response
+        iec61850_mms.invoke_id: 7

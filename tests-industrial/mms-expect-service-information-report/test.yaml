@@ -1,0 +1,45 @@
+requires:
+  min-version: 8
+
+args:
+  - -k none
+  - --set outputs.1.eve-log.filename=eve.json
+  - --set app-layer.protocols.iec61850-mms.log-information-report=yes
+  - --set app-layer.protocols.iec61850-mms.log-information-report-values=yes
+
+checks:
+  - filter:
+      count: 0
+      match:
+        event_type: anomaly
+        anomaly.event: malformed_data
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: information_report
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.service: information_report
+        iec61850_mms.pdu_type: unconfirmed
+        iec61850_mms.direction: response
+        src_port: 102
+        dest_port: 41000
+        iec61850_mms.variable_list_name.item: RPT
+        iec61850_mms.result_count: 4
+        iec61850_mms.results[0].success: true
+        iec61850_mms.results[0].data.type: visible-string
+        iec61850_mms.results[0].data.value: FixtureReport
+        iec61850_mms.results[1].success: true
+        iec61850_mms.results[1].data.type: bit-string
+        iec61850_mms.results[1].data.value_hex: "0000"
+        iec61850_mms.results[2].success: true
+        iec61850_mms.results[2].data.type: bit-string
+        iec61850_mms.results[2].data.value_hex: "80"
+        iec61850_mms.results[3].success: true
+        iec61850_mms.results[3].data.type: unsigned
+        iec61850_mms.results[3].data.value: 7
+        iec61850_mms.iec61850_report.decode_ok: true
+        iec61850_mms.iec61850_report.inclusion_count: 1
