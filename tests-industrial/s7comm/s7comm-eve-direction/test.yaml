@@ -59,3 +59,27 @@ checks:
         dest_port: 49201
         ether.src_mac: 00:aa:bb:cc:dd:ee
         ether.dest_mac: 00:11:22:33:44:55
+
+  - filter:
+      count: 2
+      match:
+        event_type: s7comm
+        s7comm.function: plc_control
+
+  - filter:
+      count: 1
+      match:
+        event_type: s7comm
+        pcap_cnt: 9
+        s7comm.rosctr: job
+        s7comm.function: plc_control
+        s7comm.pi_service: _INSE
+
+  - filter:
+      count: 1
+      match:
+        event_type: s7comm
+        pcap_cnt: 10
+        s7comm.rosctr: ack_data
+        s7comm.function: plc_control
+        not-has-key: s7comm.pi_service

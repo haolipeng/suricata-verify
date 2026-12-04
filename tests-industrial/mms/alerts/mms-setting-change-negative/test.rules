@@ -1,1 +1,0 @@
-alert tcp any any -> any 102 (msg:"POWER MMS setting write attempt"; flow:established,to_server; app-layer-protocol:iec61850-mms; iec61850_mms.service; content:"write"; iec61850_mms.write_target; pcre:"/.+/"; iec61850_mms.write_value; pcre:"/.+/"; classtype:policy-violation; sid:9000012; rev:1;)

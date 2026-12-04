@@ -35,3 +35,19 @@ checks:
         iec61850_mms.service: write
         iec61850_mms.write_items[0].variable.item: XCBR1$CO$Pos$Oper
         iec61850_mms.write_items[0].control.action: operate
+
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 9000012
+
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: request
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.invoke_id: 1
+        iec61850_mms.service: write
+        iec61850_mms.write_items[0].control.action: operate

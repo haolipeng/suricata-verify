@@ -27,3 +27,38 @@ checks:
         iec61850_mms.write_items[0].variable.item: XCBR1$CO$Pos
         iec61850_mms.write_items[1].variable.scope: vmd_specific
         iec61850_mms.write_items[1].variable.item: GlobalWrite
+
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 9000001
+
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: request
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.invoke_id: 2
+        iec61850_mms.service: write
+        iec61850_mms.write_items.__len: 2
+        iec61850_mms.write_items[0].variable.scope: domain_specific
+        iec61850_mms.write_items[0].variable.domain: LD1
+        iec61850_mms.write_items[0].variable.item: XCBR1$CO$Pos
+
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 9000012
+
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.direction: request
+        iec61850_mms.pdu_type: confirmed_request
+        iec61850_mms.invoke_id: 2
+        iec61850_mms.service: write
+        iec61850_mms.write_items.__len: 2

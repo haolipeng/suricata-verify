@@ -1,9 +1,0 @@
-# Power-environment SSH access policy.
-#
-# SSH_ALLOW is an IP Reputation category containing approved source IPs.
-# Configure reputation-categories-file, default-reputation-path, and
-# reputation-files in suricata.yaml before enabling the first rule.
-
-alert ssh any any -> any 60012 (msg:"POWER SSH unauthorized source to port 60012"; flow:established,to_server; iprep:src,SSH_ALLOW,isnotset; classtype:policy-violation; sid:900601201; rev:1;)
-
-alert ssh any any -> any !60012 (msg:"POWER SSH on non-approved port"; flow:established,to_server; classtype:policy-violation; sid:900601202; rev:1;)

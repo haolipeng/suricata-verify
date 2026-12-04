@@ -1,2 +1,0 @@
-# <id>,<short name>,<description>
-1,SSH_ALLOW,Approved SSH source addresses

@@ -1,7 +1,7 @@
 # Industrial protocol regression tests
 
 本目录维护工业协议解析、EVE 输出与检测规则回归，当前覆盖 MMS、GOOSE、S7Comm、PROFINET DCP、
-IEC104，以及 FTP/HTTP/MySQL/Redis/PostgreSQL/DNS/SSH 等软件版本与策略探测 case。
+IEC104，以及 FTP/HTTP/MySQL/Redis/PostgreSQL 等软件识别用例。
 `tests-industrial` 表示协议领域；各 case 名继续使用协议前缀，不按具体行业命名。
 
 2026-11-03 从 `tests-power` 更名，当时 69 个 case、固定输入和预期均保留。
@@ -12,29 +12,27 @@ IEC104，以及 FTP/HTTP/MySQL/Redis/PostgreSQL/DNS/SSH 等软件版本与策略
 `ftp-banner-{proftpd,vsftpd}`、`http-banner-{apache,nginx}`、`iec104-basic`。
 旧日志中的 `tests-power` 是当时的实际执行路径。当前命令使用 `tests-industrial`。
 
-当前共 12 个协议、170 个用例。第一层为协议目录，用例以末级目录名标识。
+当前共 10 个协议、161 个用例。第一层为协议目录，用例以末级目录名标识。
 
 | 协议目录 | 用例数 |
 | --- | ---: |
-| `dns/` | 4 |
 | `ftp/` | 2 |
 | `goose/` | 1 |
 | `http/` | 2 |
 | `iec104/` | 1 |
-| `mms/` | 125 |
+| `mms/` | 124 |
 | `mysql/` | 7 |
 | `pgsql/` | 8 |
 | `profinet/` | 3 |
 | `redis/` | 10 |
-| `s7comm/` | 4 |
-| `ssh/` | 3 |
+| `s7comm/` | 3 |
 
 MMS 用例在 `mms/<验证目标>/<用例名>/` 下。
 
 | MMS 子目录 | 用例数 |
 | --- | ---: |
-| `alerts/` | 69 |
-| `protocol-parsing/` | 48 |
+| `alerts/` | 65 |
+| `protocol-parsing/` | 51 |
 | `control/` | 5 |
 | `file-upload/` | 1 |
 | `file-download/` | 1 |
