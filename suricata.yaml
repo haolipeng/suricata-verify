@@ -89,7 +89,7 @@ plugins:
 outputs:
   # a line based alerts log similar to Snort's fast.log
   - fast:
-      enabled: yes
+      enabled: no
       filename: fast.log
       append: yes
       #filetype: regular # 'regular', 'unix_stream' or 'unix_dgram'
@@ -99,7 +99,6 @@ outputs:
       enabled: yes
       filetype: regular #regular|syslog|unix_dgram|unix_stream|redis
       filename: eve.%Y-%m-%d_%H-%M-%S.json
-      rotate-interval: 2h
       # Enable for multi-threaded eve.json output; output files are amended with
       # an identifier, e.g., eve.9.json
       #threaded: false
@@ -283,7 +282,7 @@ outputs:
             # DNS record types to log, based on the query type.
             # Default: all.
             #types: [a, aaaa, cname, mx, ns, ptr, txt]
-        - mdns:
+        #- mdns:
         - tls:
             extended: yes     # enable this for extended logging information
             # output TLS transaction where the session is resumed using a
@@ -936,11 +935,11 @@ app-layer:
     telnet:
       enabled: yes
     rfb:
-      enabled: yes
+      enabled: no
       detection-ports:
         dp: 5900, 5901, 5902, 5903, 5904, 5905, 5906, 5907, 5908, 5909
     mqtt:
-      enabled: yes
+      enabled: no
       # max-msg-length: 1 MiB
       # subscribe-topic-match-limit: 100
       # unsubscribe-topic-match-limit: 100
@@ -1013,7 +1012,7 @@ app-layer:
       #
       # encryption-handling: track-only
     doh2:
-      enabled: yes
+      enabled: no
     http2:
       enabled: yes
       # Maximum number of live HTTP2 streams in a flow
@@ -1025,7 +1024,7 @@ app-layer:
       # Maximum number of frames per tx
       #max-frames: 65536
     smtp:
-      enabled: yes
+      enabled: no
       raw-extraction: no
       # Maximum number of live SMTP transactions per flow
       # max-tx: 256
@@ -1062,9 +1061,9 @@ app-layer:
         content-inspect-min-size: 32768
         content-inspect-window: 4096
     imap:
-      enabled: yes
+      enabled: no
     pop3:
-      enabled: yes
+      enabled: no
       detection-ports:
         dp: 110
       # Stream reassembly size for POP3. By default, track it completely.
@@ -1251,7 +1250,7 @@ app-layer:
 
     # DNP3
     dnp3:
-      enabled: yes
+      enabled: no
       detection-ports:
         dp: 20000
       #max-tx: 32
@@ -1295,13 +1294,13 @@ app-layer:
       enabled: yes
 
     quic:
-      enabled: yes
+      enabled: no
 
     dhcp:
       enabled: yes
 
     sip:
-      enabled: yes
+      enabled: no
 
     ldap:
       tcp:
@@ -1315,8 +1314,8 @@ app-layer:
       # Maximum number of live LDAP transactions per flow
       # max-tx: 1024
 
-    mdns:
-      enabled: yes
+    #mdns:
+    #  enabled: yes
 
 # Limit for the maximum number of asn1 frames to decode (default 256)
 asn1-max-frames: 256
