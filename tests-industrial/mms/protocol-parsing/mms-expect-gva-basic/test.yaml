@@ -7,7 +7,7 @@ args:
 
 checks:
   - filter:
-      count: 1
+      count: 0
       match:
         event_type: anomaly
         anomaly.event: malformed_data
@@ -15,6 +15,17 @@ checks:
       count: 1
       match:
         event_type: iec61850_mms
+        iec61850_mms.pdu_type: confirmed_request
         iec61850_mms.service: get_variable_access_attributes
+        iec61850_mms.invoke_id: 0
         iec61850_mms.variable.scope: vmd_specific
         iec61850_mms.variable.item: mu
+  - filter:
+      count: 1
+      match:
+        event_type: iec61850_mms
+        iec61850_mms.pdu_type: confirmed_response
+        iec61850_mms.service: get_variable_access_attributes
+        iec61850_mms.invoke_id: 0
+        iec61850_mms.type_description: boolean
+        iec61850_mms.mms_deletable: false
