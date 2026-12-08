@@ -14,4 +14,13 @@ checks:
         iec61850_mms.pdu_type: confirmed_response
         iec61850_mms.direction: response
         iec61850_mms.invoke_id: 6
-        iec61850_mms.type_parse_error: unexpected GetVariableAccessAttributes response field
+        iec61850_mms.address.symbolicAddress: simple
+        iec61850_mms.source_type_limit: primitive_optional_address
+        iec61850_mms.mms_deletable: false
+        iec61850_mms.type_description: structure
+        iec61850_mms.type_description_tree.components[0].name: mag
+        iec61850_mms.type_description_tree.components[0].type.components[0].name: f
+        iec61850_mms.type_description_tree.components[0].type.components[0].type.format_width: 32
+        iec61850_mms.type_description_tree.components[0].type.components[0].type.exponent_width: 8
+        iec61850_mms.type_description_tree.components[1].name: q
+        iec61850_mms.type_description_tree.components[2].name: t
